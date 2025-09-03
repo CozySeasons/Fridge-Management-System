@@ -8,8 +8,13 @@ namespace Fridge_Management_System.Data
         public AppDbContext(DbContextOptions<AppDbContext> options) : base(options)
         {
         }
+
+        public DbSet<Customer> Customers { get; set; }
+        public DbSet<Employee> Employees { get; set; }
         public DbSet<Fault> Faults { get; set; }
         public DbSet<Fridge> Fridges { get; set; }
+        public DbSet<FaultTechnician> FaultTechnicians { get; set; }
+        public DbSet<FaultReport> FaultReports { get; set; }
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {

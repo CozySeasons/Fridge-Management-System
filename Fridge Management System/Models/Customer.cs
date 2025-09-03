@@ -16,5 +16,14 @@ namespace Fridge_Management_System.Models
         public string? Email { get; set; }
 
         public string? Address { get; set; }
+        [Required]
+        [StringLength(20)]
+        public string PhoneNumber { get; set; }
+        public bool IsActive { get; set; } = true;
+        [ForeignKey("Admin")]
+        public int AdminID { get; set; }
+        public virtual Admin Admin { get; set; }
+
+        public virtual ICollection<ServiceOrder> ServiceOrder { get; set; }
     }
 }
